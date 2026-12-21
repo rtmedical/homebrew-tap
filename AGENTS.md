@@ -16,3 +16,14 @@ Esta seção complementa as regras deste repositório para todos os agentes; nã
 
 A regra local mais restritiva prevalece. Esta seção não autoriza operações clínicas nem amplia permissões.
 <!-- RTMEDICAL_REPO_ENGINEERING_POLICY_END -->
+
+<!-- RTMEDICAL_DOCS_ONLY_CI_BEGIN v1 2026-12-21 -->
+### CI proporcional para instruções de agentes
+
+- A autorização expressa do responsável nesta adoção permite uma via documental para diffs limitados a `CLAUDE.md` e `AGENTS.md`, sem alterações em código, workflows, dependências, configurações de produto ou artefatos gerados.
+- Nesse escopo, builds, testes de produto, benchmarks, imagens e deploys não são necessários. Esta dispensa específica prevalece sobre exigências genéricas desses pipelines para qualquer alteração; não dispensa avaliação de risco, revisões nem aprovações de responsabilidade do SGQ.
+- Mantenha as verificações leves de commit/Jira, escopo do diff, integridade das instruções, preservação das regras e rastreabilidade. Registre o impacto processual e os resultados reais. Se um skip total impedir o check remoto de commit, execute sua verificação local disponível e registre a evidência, sem declarar CI aprovado.
+- Enquanto o CI não distinguir esse escopo, é permitido usar o mecanismo documentado de skip somente para estas mudanças, com a exceção registrada no ticket/PR. Não desabilite workflows globalmente, não forje checks e não contorne permissões ou proteções do servidor. Ao mudar o conteúdo fora do escopo, remova o skip e reavalie os gates.
+- A extensão `.md` por si só não caracteriza baixo risco: esta via não se aplica automaticamente a FMEA, requisitos clínicos, IFU, critérios de aceitação, referências científicas ou documentos usados como entrada do produto. A implantação de filtros permanentes de CI exige alteração própria e verificada.
+
+<!-- RTMEDICAL_DOCS_ONLY_CI_END -->
